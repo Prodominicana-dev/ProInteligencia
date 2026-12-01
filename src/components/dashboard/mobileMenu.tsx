@@ -36,12 +36,14 @@ import { hasAnyPermission } from "./navbar";
 import React from "react";
 import DashboardIcon from "../svg/dashboardIcon";
 import CountryProfileIcon from "../svg/countryProfile";
+import { useCountryProfilesVisible } from "@/src/services/countryProfile/service";
 
 export default function MobileMenu({ isOpen, onClose }: any) {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const pathname = usePathname();
   const callbackUrl = `${baseUrl}${pathname}`;
-  const navigationOptions = [
+  const { visible: perfilesVisible } = useCountryProfilesVisible();
+  const allNavigationOptions = [
     {
       href: "/dashboard/accesoamercado",
       icon: <AccesoaMercadoIcon color="white" />,
@@ -73,6 +75,11 @@ export default function MobileMenu({ isOpen, onClose }: any) {
       text: "Fuentes externas",
     },
   ];
+
+  // Perfiles de Países se quita del menú si el administrador la ocultó
+  const navigationOptions = allNavigationOptions.filter(
+    (option) => perfilesVisible || option.href !== "/dashboard/perfilespaises"
+  );
 
   const navigationConfigOptions = [
     {

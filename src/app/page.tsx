@@ -13,6 +13,7 @@ import "@mantine/carousel/styles.css";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { fetchCountryProfilesVisible } from "@/src/services/countryProfile/service";
 import { Swiper, SwiperSlide } from "../components/swiper/swiper";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -44,6 +45,10 @@ export default function Page() {
   const [openMenu, setOpenMenu] = useState(false);
   const [openCollapse, setOpenCollapse] = useState(false);
   const { user } = useUser();
+  const [perfilesVisible, setPerfilesVisible] = useState(true);
+  useEffect(() => {
+    fetchCountryProfilesVisible().then(setPerfilesVisible);
+  }, []);
 
   const handleCollapse = () => {
     setOpenCollapse(!openCollapse);
@@ -171,6 +176,8 @@ export default function Page() {
     link: "/dashboard/perfilespaises",
     color: "from-purple-500  via-sky-400 to-green-300",
   };
+  // Se quita de los menús si el administrador ocultó la sección
+  const extraTools = perfilesVisible ? [perfilesPaises] : [];
 
   return (
     <div className="relative w-full min-h-screen font-montserrat">
@@ -214,7 +221,7 @@ export default function Page() {
                   />
                 </div>
                 <div className="flex flex-col gap-3 px-4">
-                  {[...tools.slice(5), perfilesPaises].map((tool, index) => (
+                  {[...tools.slice(5), ...extraTools].map((tool, index) => (
                     <Link
                       key={index}
                       className="flex flex-row items-center gap-1 px-5 py-3 text-black rounded-lg outline-none hover:bg-transparent hover:text-mint bg-gray-50"
@@ -261,7 +268,7 @@ export default function Page() {
                   <div className="cursor-pointer">Herramientas</div>
                 </MenuHandler>
                 <MenuList className="flex flex-col gap-4 p-4 text-black bg-white">
-                  {[...tools.slice(0, 4), perfilesPaises].map((tool, index) => (
+                  {[...tools.slice(0, 4), ...extraTools].map((tool, index) => (
                     <Link
                       key={index}
                       className="outline-none hover:bg-transparent hover:text-mint"

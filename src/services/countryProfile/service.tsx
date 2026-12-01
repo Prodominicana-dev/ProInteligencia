@@ -1,5 +1,5 @@
 import { notifications } from "@mantine/notifications";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 
 interface CountryProfileProps {
@@ -164,4 +164,66 @@ export function deleteCountryProfile({
         loading: false,
       });
     });
+}
+
+// ---- Visibilidad de la sección (se guarda junto a los perfiles) ----
+
+const visibilityUrl = () =>
+  `${process.env.NEXT_PUBLIC_API_URL}/country-profile/visibility`;
+
+// Versión sin React Query, para la portada (no tiene QueryClientProvider).
+// Ante cualquier error devuelve visible.
+export async function fetchCountryProfilesVisible() {
+  try {
+    const { data } = await axios.get(visibilityUrl());
+    return data?.visible !== false;
+  } catch {
+    return true;
+  }
+}
+
+// Indica si la sección está visible. Mientras carga, o si la API falla,
+// se asume visible para no esconder contenido por un error de red.
+export function useCountryProfilesVisible() {
+  const query = useQuery({
+    queryKey: ["countryProfilesVisibility"],
+    queryFn: async () => {
+      const { data } = await axios.get(visibilityUrl());
+      return data as { visible: boolean };
+    },
+    staleTime: 60_000,
+  });
+  return { ...query, visible: query.data?.visible ?? true };
+}
+
+// Muestra u oculta la sección y refresca las vistas que la consultan.
+export function useSetCountryProfilesVisible() {
+  const queryClient = useQueryClient();
+  return async (visible: boolean) => {
+    try {
+      const { data } = await axios.patch(visibilityUrl(), { visible });
+      queryClient.setQueryData(["countryProfilesVisibility"], data);
+      notifications.show({
+        id: "countryProfilesVisibility",
+        autoClose: 5000,
+        withCloseButton: false,
+        title: visible ? "Sección visible" : "Sección oculta",
+        message: visible
+          ? "Los usuarios ya pueden ver Perfiles de Países."
+          : "Perfiles de Países ya no aparece para los usuarios.",
+        color: "green",
+      });
+      return true;
+    } catch {
+      notifications.show({
+        id: "countryProfilesVisibility",
+        autoClose: 5000,
+        withCloseButton: false,
+        title: "Error",
+        message: "No se pudo cambiar la visibilidad de la sección.",
+        color: "red",
+      });
+      return false;
+    }
+  };
 }

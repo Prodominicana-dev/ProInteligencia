@@ -28,6 +28,7 @@ import { useUser } from "@auth0/nextjs-auth0/client";
 import axios from "axios";
 import { hasAnyPermission } from "./navbar";
 import React from "react";
+import { useCountryProfilesVisible } from "@/src/services/countryProfile/service";
 
 export function Sidebar({ visible }: any) {
   const [, setDatamarketTitle] = useAtom(datamarketTitleAtom);
@@ -44,6 +45,7 @@ export function Sidebar({ visible }: any) {
   const [dataLoaded, setDataLoaded] = useState(false);
   const [token] = useAtom(tokenAtom);
   const [prevPath, setPrevPath] = useState<string | null>(null);
+  const { visible: perfilesVisible } = useCountryProfilesVisible();
 
   // console.log("isConfig:", isConfig, "current path:", path);
   const permissionList = [
@@ -393,13 +395,13 @@ export function Sidebar({ visible }: any) {
                 </List>
               </AccordionBody>
             </Accordion>
-          ) : (
+          ) : perfilesVisible ? (
             <SidebarItem
               title={"Perfiles de Países"}
               url={"/dashboard/perfilespaises"}
               iconUrl={"/svg/country/icon.svg"}
             />
-          )}
+          ) : null}
 
           <SidebarItem
             title={"Publicaciones"}

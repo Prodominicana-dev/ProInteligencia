@@ -10,10 +10,20 @@ import {
 import NotFound from "@/src/components/validate/notFound";
 import CountryProfileDialog from "@/src/components/settings/countryProfile/dialog";
 import Card from "@/src/components/settings/countryProfile/card";
-import { useCountryProfiles } from "@/src/services/countryProfile/service";
+import {
+  useCountryProfiles,
+  useCountryProfilesVisible,
+  useSetCountryProfilesVisible,
+} from "@/src/services/countryProfile/service";
+import { Switch } from "@mantine/core";
+import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 
 export default function Page() {
   const { data, refetch } = useCountryProfiles();
+  const { visible: sectionVisible, isLoading: loadingVisibility } =
+    useCountryProfilesVisible();
+  const setSectionVisible = useSetCountryProfilesVisible();
+  const [savingVisibility, setSavingVisibility] = useState(false);
   const [countryProfiles, setCountryProfiles] = useState<any[]>([]);
   const [refresh, setRefresh] = useState(false);
   const [search, setSearch] = useState("");
@@ -64,6 +74,12 @@ export default function Page() {
     setRefresh(!refresh);
   };
 
+  const toggleSection = async (visible: boolean) => {
+    setSavingVisibility(true);
+    await setSectionVisible(visible);
+    setSavingVisibility(false);
+  };
+
   const handleVisibility = () => setIsVisible(!isVisible);
   const filterVisible = isVisible ? `block` : `hidden`;
 
@@ -80,6 +96,45 @@ export default function Page() {
           title="Gestiona los perfiles de países"
           message="Agrega, edita y elimina los documentos de perfil de cada país. Cada perfil se muestra con la bandera del país y su región."
         />
+        {/* Mostrar u ocultar la sección completa para los usuarios */}
+        <div className="px-4 pt-4 sm:px-8 sm:pt-8">
+          <div
+            className={`flex flex-col gap-4 p-5 rounded-lg ring-2 sm:flex-row sm:items-center sm:justify-between ${
+              sectionVisible
+                ? "bg-white ring-gray-100"
+                : "bg-amber-50 ring-amber-200"
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              {sectionVisible ? (
+                <EyeIcon className="w-6 h-6 text-navy shrink-0" />
+              ) : (
+                <EyeSlashIcon className="w-6 h-6 text-amber-700 shrink-0" />
+              )}
+              <div>
+                <div className="font-semibold text-black">
+                  {sectionVisible
+                    ? "La sección está visible para los usuarios"
+                    : "La sección está oculta para los usuarios"}
+                </div>
+                <div className="text-sm text-neutral-600">
+                  {sectionVisible
+                    ? "Si la ocultas, desaparece del menú y de la portada, y su página muestra un aviso. Los perfiles no se borran."
+                    : "No aparece en el menú ni en la portada. Puedes seguir editando los perfiles y volver a mostrarla cuando quieras."}
+                </div>
+              </div>
+            </div>
+            <Switch
+              size="lg"
+              color="teal"
+              checked={sectionVisible}
+              disabled={loadingVisibility || savingVisibility}
+              onChange={(e) => toggleSection(e.currentTarget.checked)}
+              label={sectionVisible ? "Visible" : "Oculta"}
+              className="shrink-0"
+            />
+          </div>
+        </div>
         <div className="flex flex-col w-full p-4 space-y-2 sm:p-8 sm:space-y-0 sm:flex-row">
           <div className="flex items-center justify-start w-full text-xl font-semibold text-center text-black sm:text-left sm:w-4/12">
             Cantidad de perfiles: {total}
