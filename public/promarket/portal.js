@@ -566,6 +566,7 @@
           '<p style="margin:0 0 6px"><b>' + esc(s.tipo) + '</b></p>' +
           '<div class="chips" style="margin:8px 0">' + (s.productos || []).map(function (p) { return '<span class="chip"><span><b>' + esc(p.hs6) + '</b> ' + esc(p.descripcion) + '</span></span>'; }).join('') + (s.mercados || []).map(function (m) { return '<span class="chip m"><span>' + esc(m) + '</span></span>'; }).join('') + '</div>' +
           (s.respuesta ? '<p style="margin:14px 0 0"><b>Respuesta de ProDominicana</b></p><div class="respuesta">' + esc(s.respuesta) + '</div>' : '<p class="msg">Un analista de Inteligencia de Mercados está revisando tu solicitud. Te contactaremos por correo o teléfono.</p>') +
+          ((s.fichas || []).length ? '<p style="margin:14px 0 6px"><b>Fichas de mercado</b></p><div class="mias">' + s.fichas.map(function (t, i) { return '<a class="chip add" href="' + esc(API + '/ficha?folio=' + encodeURIComponent(s.folio) + '&correo=' + encodeURIComponent(correo) + '&n=' + i) + '" download>' + esc(t) + ' (PDF)</a>'; }).join('') + '</div>' : '') +
           '</div></div>';
       })
       .catch(function () { msg.className = 'msg err'; msg.textContent = 'Sin conexión con el servidor.'; });
