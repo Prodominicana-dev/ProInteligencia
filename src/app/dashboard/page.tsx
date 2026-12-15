@@ -6,6 +6,12 @@ import { useHover } from "usehooks-ts";
 export default function Page() {
   const tools = [
     {
+      name: "ProMarket · Mercados para tus exportaciones",
+      video: "/videos/graph.mp4#t=1",
+      link: "/dashboard/promarket",
+      wide: true,
+    },
+    {
       name: "Data Market",
       video: "/videos/datamarket.mp4",
       link: "/dashboard/datamarket/242fe1e0-327e-405e-8611-f60f96c67e57",
@@ -34,6 +40,7 @@ export default function Page() {
             name={tool.name}
             video={tool.video}
             link={tool.link}
+            wide={tool.wide}
             key={index}
           />
         ))}
@@ -42,7 +49,7 @@ export default function Page() {
   );
 }
 
-function ToolCard({ name, video, link }: any) {
+function ToolCard({ name, video, link, wide }: any) {
   const hoverRef = useRef(null);
   const isHover = useHover(hoverRef);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -61,7 +68,7 @@ function ToolCard({ name, video, link }: any) {
     <Link
       href={link}
       ref={hoverRef}
-      className="relative overflow-hidden rounded-xl group"
+      className={`relative overflow-hidden rounded-xl group ${wide ? "lg:col-span-2 h-56 lg:h-64" : ""}`}
     >
       <video
         ref={videoRef}

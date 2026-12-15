@@ -339,6 +339,11 @@ export function Sidebar({ visible }: any) {
             }
             iconUrl={"/svg/alertaIED/alertaIED-white.svg"}
           />
+          <SidebarItem
+            title={"ProMarket"}
+            url={"/dashboard/promarket"}
+            iconUrl={"/svg/promarket/promarket-white.svg"}
+          />
           {isConfig ? (
             <Accordion
               open={open === 2}

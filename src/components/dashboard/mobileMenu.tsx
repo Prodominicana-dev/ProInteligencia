@@ -59,6 +59,14 @@ export default function MobileMenu({ isOpen, onClose }: any) {
       icon: <AlertaIEDIcon color="white" />,
       text: "Alertas de IED",
     },
+    {
+      href: "/dashboard/promarket",
+      icon: (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src="/svg/promarket/promarket-white.svg" alt="" className="w-7 h-7" />
+      ),
+      text: "ProMarket",
+    },
       {
       href: "/dashboard/perfilespaises",
       icon: <CountryProfileIcon color="white" />,
