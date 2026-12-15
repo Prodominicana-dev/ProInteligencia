@@ -14,13 +14,12 @@ import { usePathname } from "next/navigation";
 import { ArrowLeftOnRectangleIcon } from "@heroicons/react/24/outline";
 import { createElement, useEffect, useState } from "react";
 import { useAtom } from "jotai";
-import { tokenAtom, userAtom } from "@/src/state/states";
+import { userAtom } from "@/src/state/states";
 import axios from "axios";
 
 export default function UserProfile() {
   const { user, isLoading } = useUser();
   const [name, setName] = useAtom(userAtom);
-  const [token] = useAtom(tokenAtom);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const pathname = usePathname();
@@ -40,15 +39,10 @@ export default function UserProfile() {
   const closeMenu = () => setIsMenuOpen(false);
 
   useEffect(() => {
-    if (user && token && !isLoading) {
-      const url = `${process.env.AUTH0_ISSUER_BASE_URL}/api/v2/users/${user.sub}`;
+    if (user && !isLoading) {
       const getUserData = () => {
         axios
-          .get(url, {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          })
+          .get("/api/cuenta")
           .then((res) => {
             setName(
               res.data.user_metadata?.given_name &&
@@ -62,7 +56,7 @@ export default function UserProfile() {
       };
       getUserData();
     }
-  }, [user, token, isLoading]);
+  }, [user, isLoading]);
   if (!user) {
     return (
       <a

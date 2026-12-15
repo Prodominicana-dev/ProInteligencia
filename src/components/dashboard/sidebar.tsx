@@ -22,7 +22,6 @@ import { useAtom } from "jotai";
 import {
   datamarketCategoriesAtom,
   datamarketTitleAtom,
-  tokenAtom,
 } from "@/src/state/states";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import axios from "axios";
@@ -43,7 +42,6 @@ export function Sidebar({ visible }: any) {
   const router = useRouter();
   const [hasPermission, setHasPermission] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
-  const [token] = useAtom(tokenAtom);
   const [prevPath, setPrevPath] = useState<string | null>(null);
   const { visible: perfilesVisible } = useCountryProfilesVisible();
 
@@ -72,14 +70,9 @@ export function Sidebar({ visible }: any) {
 
   useEffect(() => {
     let permis: any = [];
-    if (user && token) {
-      const url = `${process.env.AUTH0_ISSUER_BASE_URL}/api/v2/users/${user.sub}/permissions`;
+    if (user) {
       const getPermissions = async () => {
-        const res = await axios.get(url, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const res = await axios.get("/api/cuenta/permisos");
         res.data.forEach((permission: any) => {
           permis.push(permission.permission_name);
         });
@@ -88,7 +81,7 @@ export function Sidebar({ visible }: any) {
       };
       getPermissions();
     }
-  }, [user, token]);
+  }, [user]);
 
   // const lastPath = path.includes("datamarket")
   //   ? "/datamarket"

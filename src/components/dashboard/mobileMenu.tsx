@@ -29,8 +29,6 @@ import Post from "../svg/post";
 import AlertaIEDIcon from "../svg/alertaIED";
 import AlertaIEDSubscribe from "../alertaIED/Suscribe/suscribe";
 import Login from "../validate/login";
-import { useAtom } from "jotai";
-import { tokenAtom } from "@/src/state/states";
 import axios from "axios";
 import { hasAnyPermission } from "./navbar";
 import React from "react";
@@ -159,7 +157,6 @@ export default function MobileMenu({ isOpen, onClose }: any) {
 
   const [hasPermission, setHasPermission] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
-  const [token] = useAtom(tokenAtom);
   const permissionList = [
     "create:accesoamercados",
     "create:alertacomercial",
@@ -181,15 +178,10 @@ export default function MobileMenu({ isOpen, onClose }: any) {
   useEffect(() => {
     let permis: any = [];
     let hasPermis = false;
-    if (user && token) {
-      const url = `${process.env.AUTH0_ISSUER_BASE_URL}/api/v2/users/${user.sub}/permissions`;
+    if (user) {
       const getPermissions = async () => {
         await axios
-          .get(url, {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          })
+          .get("/api/cuenta/permisos")
           .then((res) => {
             res.data.forEach((permission: any) => {
               permis.push(permission.permission_name);
@@ -201,7 +193,7 @@ export default function MobileMenu({ isOpen, onClose }: any) {
       };
       getPermissions();
     }
-  }, [user, token]);
+  }, [user]);
   return (
     <Fragment>
       <Drawer

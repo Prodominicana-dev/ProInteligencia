@@ -3,7 +3,6 @@ import {
   datamarketAtom,
   alertacomercialAtom,
   alertaIEDAtom,
-  tokenAtom,
 } from "@/src/state/states";
 import { ReactNode, useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -17,8 +16,8 @@ import "@mantine/notifications/styles.css";
 import { useDataMarkets } from "@/src/services/datamarket/service";
 import MobileMenu from "@/src/components/dashboard/mobileMenu";
 import { useUser } from "@auth0/nextjs-auth0/client";
-import { setCookie } from "typescript-cookie";
-import { generateToken, getDomains } from "@/src/services/auth/service";
+import { removeCookie } from "typescript-cookie";
+import { getDomains } from "@/src/services/auth/service";
 import React from "react";
 import { Provider } from "jotai";
 import { MantineProvider } from "@mantine/core";
@@ -33,7 +32,6 @@ function RootLayoutComponent({ children, modal }: RootLayoutProps) {
   const { user, isLoading } = useUser();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [, setDataMarket] = useAtom(datamarketAtom);
-  const [, setAuth0Token] = useAtom(tokenAtom);
   const [, setCanSeeAlertaComerciales] = useAtom(alertacomercialAtom);
   const [, setCanSeeAlertasIED] = useAtom(alertaIEDAtom);
   const [openNav, setOpenNav] = useState(false);
@@ -69,13 +67,8 @@ function RootLayoutComponent({ children, modal }: RootLayoutProps) {
 
   useEffect(() => {
     if (!isLoading) {
-      const getToken = async () => {
-        const token = await generateToken();
-        setCookie("authToken", token, {
-          expires: 1,
-        });
-        setAuth0Token(token);
-      };
+      // Versiones anteriores guardaban aquí un token de administración de Auth0: se borra.
+      removeCookie("authToken");
       const getDomainsP = async () => {
         let alertacomercialDomains: any[] = [];
         let alertaIEDDomains: any[] = [];
@@ -105,10 +98,9 @@ function RootLayoutComponent({ children, modal }: RootLayoutProps) {
           setCanSeeAlertaComerciales(false);
         }
       };
-      getToken();
       getDomainsP();
     }
-  }, [user, isLoading, setAuth0Token]);
+  }, [user, isLoading]);
 
   const toogleOpenDrawer = () => {
     setOpenNav(!openNav);

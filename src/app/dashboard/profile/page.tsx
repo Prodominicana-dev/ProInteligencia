@@ -22,7 +22,7 @@ import {
 } from "@material-tailwind/react";
 import Image from "next/image";
 import { useAtom } from "jotai";
-import { tokenAtom, userAtom } from "@/src/state/states";
+import { userAtom } from "@/src/state/states";
 import axios from "axios";
 import { notifications } from "@mantine/notifications";
 import { useCountries } from "@/src/services/countries/service";
@@ -59,7 +59,6 @@ export default function Page() {
   const [coun3, setCoun3] = useState("");
   const [address, setAddress] = useState("");
   const [fullName, setFullName] = useState("");
-  const [token] = useAtom(tokenAtom);
   const [dataLoaded, setDataLoaded] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [, setGlobalName] = useAtom(userAtom);
@@ -73,14 +72,9 @@ export default function Page() {
   const { data } = useCountries();
 
   useEffect(() => {
-    if (user && token && !isLoading) {
-      const url = `${process.env.AUTH0_ISSUER_BASE_URL}/api/v2/users/${user.sub}`;
+    if (user && !isLoading) {
       const getUserData = async () => {
-        const res = await axios.get(url, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const res = await axios.get("/api/cuenta");
         if (res.data.user_metadata) {
           setAddress(
             res.data.user_metadata.address ? res.data.user_metadata.address : ""
@@ -152,7 +146,7 @@ export default function Page() {
       return country.name;
     });
     setCountries(countries);
-  }, [user, token, isLoading]);
+  }, [user, isLoading]);
 
   const handleSubmit = async () => {
     setIsSubmitted(true);
@@ -179,19 +173,7 @@ export default function Page() {
         employeeType,
       },
     };
-    let config = {
-      method: "patch",
-      maxBodyLength: Infinity,
-      url: `https://prodominicana.us.auth0.com/api/v2/users/${user?.sub}`,
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-
-      data: data,
-    };
-    const response = await axios.request(config);
+    const response = await axios.patch("/api/cuenta", data);
     if (response.status === 200) {
       // console.log(response.data);
       notifications.show({
