@@ -19,6 +19,7 @@ export function NavbarDashboard({ toggleSidebar, openDrawer, openNav }: any) {
     { path: "accesoamercado", title: "Acceso a Mercados" },
     { path: "alertacomercial", title: "ALERTAS COMERCIALES" },
     { path: "alertaIED", title: "ALERTAS DE IED" },
+    { path: "promarket", title: "PROMARKET" },
     { path: "datamarket", title: datamarketTitle },
   ];
   const pathname = usePathname();

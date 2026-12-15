@@ -1,0 +1,150 @@
+<nav class="pm-subnav" aria-label="Secciones de ProMarket">
+  <a href="#/inicio" data-v="inicio">Inicio</a>
+  <a href="#/productos" data-v="productos">Mercados por producto</a>
+  <a href="#/mapa" data-v="mapa">Mapa de oportunidades</a>
+  <a href="#/solicitud" data-v="solicitud">Solicitar estrategia <b class="sb-n" data-n hidden></b></a>
+  <a href="#/seguimiento" data-v="seguimiento">Seguimiento</a>
+  <a href="#/como" data-v="como">Cómo funciona</a>
+</nav>
+<!-- ═══ INICIO ═══ -->
+    <section class="vista" id="v-inicio" hidden>
+      <div class="hero">
+        <p class="hero-k">Dirección de Inteligencia de Mercados · ProDominicana</p>
+        <h1>¿A qué mercados puede exportar tu producto?</h1>
+        <p class="hero-s">Busca tu producto y te mostramos los mercados con más oportunidad para la República Dominicana: tamaño de la demanda, crecimiento y costo de acceso. Luego pide a nuestro equipo una estrategia de mercado a tu medida.</p>
+        <form class="hero-q" id="hero-q" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="hero-in" type="search" placeholder="Ej.: aguacate, cigarros o 240210" aria-label="Buscar producto" autocomplete="off">
+          <button type="submit" class="btn pri">Buscar mercados</button>
+          <ul class="sug" id="hero-sug" hidden></ul>
+        </form>
+      </div>
+      <div class="cards">
+        <a class="vcard" href="#/productos"><video muted loop playsinline preload="metadata" src="/videos/datamarket.mp4"></video><span class="vc-t">Mercados por producto</span><span class="vc-s">Los cinco mercados recomendados para tu producto</span></a>
+        <a class="vcard" href="#/mapa"><video muted loop playsinline preload="metadata" src="/videos/connection.mp4"></video><span class="vc-t">Mapa de oportunidades</span><span class="vc-s">79 mercados evaluados en el mundo</span></a>
+        <a class="vcard" href="#/solicitud"><video muted loop playsinline preload="metadata" src="/videos/charts.mp4#t=1"></video><span class="vc-t">Solicitar estrategia</span><span class="vc-s">Nuestro equipo prepara tu ruta de mercado</span></a>
+        <a class="vcard claro" href="#/seguimiento"><video muted loop playsinline preload="metadata" src="/videos/graph.mp4#t=2"></video><span class="vc-t">Seguimiento</span><span class="vc-s">Consulta el estado de tu solicitud</span></a>
+      </div>
+      <div class="pasos">
+        <div class="paso"><b>1</b><div><h3>Busca tu producto</h3><p>Por nombre o por su código arancelario de 6 dígitos.</p></div></div>
+        <div class="paso"><b>2</b><div><h3>Revisa los mercados</h3><p>Puntaje, demanda, crecimiento, aranceles y acuerdos comerciales.</p></div></div>
+        <div class="paso"><b>3</b><div><h3>Solicita tu estrategia</h3><p>Elige productos y mercados de interés; te contactamos con un plan.</p></div></div>
+      </div>
+      <div class="cifras" id="cifras"></div>
+    </section>
+
+    <!-- ═══ MERCADOS POR PRODUCTO ═══ -->
+    <section class="vista" id="v-productos" hidden>
+      <div class="cab"><div><h1>Mercados por producto</h1><p class="sub">Elige tu producto para ver los mercados recomendados y agrégalo a tu solicitud.</p></div></div>
+      <div class="pgrid">
+        <div class="card plista">
+          <div class="buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="p-q" type="search" placeholder="Nombre del producto o código" aria-label="Buscar producto" autocomplete="off"></div>
+          <label class="solo"><input type="checkbox" id="p-solo" checked> Solo productos con mercados recomendados</label>
+          <p class="msg" id="p-n"></p>
+          <ul id="p-lista"></ul>
+        </div>
+        <div id="p-det" class="pdet"></div>
+      </div>
+    </section>
+
+    <!-- ═══ MAPA ═══ -->
+    <section class="vista" id="v-mapa" hidden>
+      <div class="cab"><div><h1>Mapa de oportunidades</h1><p class="sub" id="mapa-sub">Mercados que más veces aparecen entre los cinco recomendados de los productos dominicanos. Toca un mercado para ver sus productos.</p></div>
+        <div class="mapa-q"><div class="buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="m-q" type="search" placeholder="Ver las rutas de un producto" aria-label="Producto para el mapa" autocomplete="off"></div><ul class="sug" id="m-sug" hidden></ul></div></div>
+      <div class="mgrid">
+        <div class="card oscuro"><div class="mapa" id="mapa"></div><div class="ley" id="mapa-ley"></div></div>
+        <div class="card" id="mapa-panel"></div>
+      </div>
+    </section>
+
+    <!-- ═══ SOLICITUD ═══ -->
+    <section class="vista" id="v-solicitud" hidden>
+      <div class="cab"><div><h1>Solicitar estrategia de mercado</h1><p class="sub">Cuéntanos qué exportas o quieres exportar. El equipo de Inteligencia de Mercados analiza tu caso y te responde con mercados priorizados y próximos pasos.</p></div></div>
+      <form class="sgrid" id="f-sol" novalidate>
+        <div class="card">
+          <div class="bar">1. Productos y mercados</div>
+          <div class="body">
+            <label class="campo">Agrega tus productos
+              <span class="combo"><input id="s-prod-q" type="search" placeholder="Nombre o código del producto" autocomplete="off"><ul class="sug" id="s-sug" hidden></ul></span></label>
+            <div class="chips" id="s-prods"></div>
+            <label class="campo">¿No encuentras tu producto? Descríbelo<textarea id="s-otros" name="otros_productos" rows="2" maxlength="600" placeholder="Ej.: salsa picante artesanal en frascos de 250 ml"></textarea></label>
+            <label class="campo">Mercados de interés (opcional)
+              <select id="s-merc-sel"><option value="">Agregar un mercado…</option></select></label>
+            <div class="chips" id="s-mercs"></div>
+            <p class="msg" id="s-sugeridos"></p>
+            <fieldset class="campo"><legend>¿Qué necesitas? <span class="leg-n">Puedes marcar varias</span></legend><div class="radios" id="s-tipo"></div></fieldset>
+          </div>
+        </div>
+        <div class="card">
+          <div class="bar">2. Datos de la empresa</div>
+          <div class="body form">
+            <label class="campo full">Empresa *<input name="empresa" required maxlength="160" autocomplete="organization"></label>
+            <label class="campo">RNC<input name="rnc" inputmode="numeric" maxlength="13" placeholder="9 dígitos"></label>
+            <label class="campo">Provincia<select name="provincia" id="s-prov"><option value=""></option></select></label>
+            <label class="campo">Persona de contacto *<input name="contacto" required maxlength="120" autocomplete="name"></label>
+            <label class="campo">Cargo<input name="cargo" maxlength="120" autocomplete="organization-title"></label>
+            <label class="campo">Correo *<input name="correo" type="email" required maxlength="160" autocomplete="email"></label>
+            <label class="campo">Teléfono<input name="telefono" type="tel" maxlength="40" autocomplete="tel"></label>
+            <label class="campo">¿Exporta actualmente?<select name="exporta"><option value=""></option><option>Sí, de forma regular</option><option>Sí, ocasionalmente</option><option>No, todavía no</option></select></label>
+            <label class="campo">¿A qué mercados vende hoy?<input name="mercados_actuales" maxlength="300" placeholder="Ej.: Estados Unidos, Puerto Rico"></label>
+            <label class="campo full">Capacidad de producción o volumen disponible<input name="capacidad" maxlength="300" placeholder="Ej.: 2 contenedores al mes"></label>
+            <label class="campo full">Comentarios<textarea name="comentarios" rows="3" maxlength="2000" placeholder="Certificaciones, metas, dudas..."></textarea></label>
+            <label class="trampa" aria-hidden="true">Sitio web<input name="sitio_web" tabindex="-1" autocomplete="off"></label>
+            <label class="check full"><input type="checkbox" name="consentimiento" required> Autorizo a ProDominicana a usar estos datos para atender mi solicitud y contactarme.</label>
+            <div class="full acciones"><p class="msg" id="s-msg"></p><button type="submit" class="btn pri" id="s-env">Enviar solicitud</button></div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ═══ ENVIADA ═══ -->
+    <section class="vista" id="v-enviada" hidden>
+      <div class="card ok-card">
+        <div class="ok-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg></div>
+        <h1>Recibimos tu solicitud</h1>
+        <p>Tu número de seguimiento es</p>
+        <p class="folio" id="e-folio"></p>
+        <p class="msg">Guárdalo: con él y tu correo puedes consultar el estado en <a href="#/seguimiento">Seguimiento</a>. Un analista de Inteligencia de Mercados te contactará.</p>
+        <div class="acciones c"><a class="btn" href="#/productos">Ver más productos</a><a class="btn pri" id="e-seg" href="#/seguimiento">Consultar estado</a></div>
+      </div>
+    </section>
+
+    <!-- ═══ SEGUIMIENTO ═══ -->
+    <section class="vista" id="v-seguimiento" hidden>
+      <div class="cab"><div><h1>Seguimiento de mi solicitud</h1><p class="sub">Escribe el número de seguimiento y el correo con que la enviaste.</p></div></div>
+      <div class="sggrid">
+        <form class="card body form" id="f-seg">
+          <label class="campo full">Número de seguimiento<input name="folio" required placeholder="PM-2026-0001" autocomplete="off"></label>
+          <label class="campo full">Correo<input name="correo" type="email" required autocomplete="email"></label>
+          <div class="full acciones"><p class="msg" id="g-msg"></p><button type="submit" class="btn pri">Consultar</button></div>
+          <div class="full" id="g-mias"></div>
+        </form>
+        <details class="card body recup" id="g-recup">
+          <summary>¿Perdiste tu número de seguimiento?</summary>
+          <p class="msg">Escribe el correo con que enviaste la solicitud y te mandamos ahí tus números. Por seguridad no se muestran en pantalla.</p>
+          <form class="form" id="f-recup">
+            <label class="campo">Correo<input name="correo" type="email" required autocomplete="email"></label>
+            <label class="campo">RNC (opcional)<input name="rnc" inputmode="numeric" autocomplete="off" placeholder="9 dígitos o cédula"></label>
+            <div class="full acciones"><p class="msg" id="r-msg"></p><button type="submit" class="btn">Enviarme mis números</button></div>
+          </form>
+        </details>
+        <div id="g-res"></div>
+      </div>
+    </section>
+
+    <!-- ═══ CÓMO FUNCIONA ═══ -->
+    <section class="vista" id="v-como" hidden>
+      <div class="cab"><div><h1>Cómo funciona</h1><p class="sub">ProMarket es una guía elaborada por la Dirección de Inteligencia de Mercados de ProDominicana.</p></div></div>
+      <div class="card body texto">
+        <h3>¿Qué mercados se evalúan?</h3>
+        <p>Los principales mercados importadores del mundo, incluidos aquellos con los que la República Dominicana tiene acuerdos comerciales o preferencias arancelarias.</p>
+        <h3>¿Cómo se calcula el puntaje?</h3>
+        <p>De 0 a 100, combinando el tamaño de la demanda del mercado, el crecimiento de sus importaciones y el costo de acceso para los productos dominicanos (arancel más flete). Para cada producto se muestran los cinco mercados con mejor puntaje.</p>
+        <h3>¿Qué productos tienen análisis?</h3>
+        <p>Por ahora, los principales productos de exportación de la República Dominicana. Del resto puedes ver las exportaciones por año y solicitar el análisis: nuestro equipo lo prepara.</p>
+        <h3>¿Qué recibo al solicitar una estrategia?</h3>
+        <p>Un analista revisa tu caso, valida los mercados (barreras no arancelarias, reglas de origen, requisitos sanitarios y viabilidad comercial) y te contacta con los mercados priorizados y los próximos pasos: perfiles de mercado, posibles compradores e instrumentos de promoción como ferias, misiones y ruedas de negocios.</p>
+        <p class="msg">Fuentes: Dirección General de Aduanas (DGA), Trade Map / UN Comtrade, WITS y acuerdos comerciales vigentes. Datos actualizados al <span id="c-act"></span>.</p>
+      </div>
+    </section>
+<div class="tip" id="tip" hidden></div>
