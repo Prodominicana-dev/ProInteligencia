@@ -1,6 +1,5 @@
 import Post from "@/src/models/post";
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
 import {
   Card,
@@ -11,6 +10,7 @@ import {
 } from "@material-tailwind/react";
 
 export default function PostCard(post: Post) {
+  const pdfUrl = `${process.env.NEXT_PUBLIC_API_URL}/data/post/${post.id}/pdf/${post.pdf}`;
   return (
     <>
       <Card className="w-full h-[32rem]">
@@ -31,16 +31,26 @@ export default function PostCard(post: Post) {
             {post.category}
           </Typography>
         </CardBody>
-        <CardFooter className="flex justify-center pt-2 gap-7">
-          <Link
-            href={`${process.env.NEXT_PUBLIC_API_URL}/data/post/${post.id}/pdf/${post.pdf}`}
+        <CardFooter className="flex justify-center pt-2 gap-3">
+          <a
+            href={pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Abrir en línea: ${post.title}`}
+            className="flex flex-row items-center justify-center w-1/2 h-10 duration-300 bg-white border rounded-lg border-navy text-navy hover:shadow-lg hover:bg-navy/5"
+          >
+            Abrir
+          </a>
+          <a
+            href={pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="flex flex-row items-center justify-center w-11/12 h-10 space-x-1 text-white duration-300 rounded-lg bg-navy hover:shadow-lg hover:text-white/80"
+            aria-label={`Descargar: ${post.title}`}
+            className="flex flex-row items-center justify-center w-1/2 h-10 text-white duration-300 rounded-lg bg-navy hover:shadow-lg hover:text-white/80"
           >
             Descargar
-          </Link>
+          </a>
         </CardFooter>
       </Card>
 
